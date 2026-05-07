@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIÁVEIS DE COR (Tema Barbearia Premium) === */
+        :root {
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --amber-700: #b45309;
+            --zinc-950: #09090b;
+            --zinc-900: #18181b;
+            --zinc-800: #27272a;
+            --zinc-500: #71717a;
+            --zinc-400: #a1a1aa;
+            --zinc-300: #d4d4d8;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--zinc-950);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* === HEADER & MENU === */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 80px;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .logo span.amber { color: var(--amber-500); }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-weight: 400;
+        }
+
+        .nav-item { transition: color 0.3s; }
+        .nav-item a:hover { color: var(--amber-500); }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--amber-600);
+            color: var(--black);
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover { background-color: var(--amber-700); }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 80px; left: 0; width: 100%;
+            background-color: var(--black);
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--zinc-800);
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a { display: block; padding: 8px 0; border-bottom: 1px solid var(--zinc-900); }
+        .mobile-menu .btn-primary { width: 100%; margin-top: 8px; }
+
+        /* === HERO SECTION === */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.5), var(--zinc-950)),
+                url('https://images.unsplash.com/photo-1775494165568-42c0fbb4c782?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            z-index: 10;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            max-width: 900px;
+            padding: 0 24px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span.amber { display: block; color: var(--amber-500); margin-top: 8px; }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--zinc-300);
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+
+        .hero .btn-primary { padding: 16px 32px; font-size: 1.125rem; box-shadow: 0 10px 25px rgba(217, 119, 6, 0.2); }
+        .hero .btn-primary:hover { box-shadow: 0 15px 35px rgba(217, 119, 6, 0.3); transform: translateY(-2px); }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            color: rgba(255,255,255,0.6);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down:hover { color: var(--amber-500); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* === SERVICES === */
+        .services { padding: 80px 24px; background-color: var(--zinc-900); }
+        .section-title { font-size: 3rem; text-align: center; margin-bottom: 16px; }
+        .title-line { width: 96px; height: 4px; background-color: var(--amber-500); margin: 0 auto 64px; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background-color: var(--zinc-950);
+            border: 1px solid var(--zinc-800);
+            padding: 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--amber-600);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-icon { color: var(--amber-500); margin-bottom: 16px; transition: transform 0.3s; }
+        .service-card:hover .service-icon { transform: scale(1.1); }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--white); }
+        .service-card p { color: var(--zinc-400); font-size: 0.875rem; margin-bottom: 16px; }
+        .service-price { font-size: 1.5rem; color: var(--amber-500); font-weight: 600; }
+
+        /* === ABOUT === */
+        .about { padding: 80px 24px; background-color: var(--zinc-950); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .about-text h2 { font-size: 3rem; margin-bottom: 24px; }
+        .about-text p { color: var(--zinc-300); font-size: 1.125rem; margin-bottom: 24px; }
+        
+        .stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+        .stat-item h4 { font-size: 1.875rem; color: var(--amber-500); }
+        .stat-item p { color: var(--zinc-400); font-size: 0.875rem; }
+
+        .about-img { height: 500px; border-radius: 8px; border: 2px solid rgba(217, 119, 6, 0.3); overflow: hidden; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* === GALLERY === */
+        .gallery { padding: 80px 24px; background-color: var(--zinc-900); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { position: relative; aspect-ratio: 1/1; overflow: hidden; border-radius: 8px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* === REVIEWS === */
+        .reviews { padding: 80px 24px; background-color: var(--zinc-950); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .review-card { background-color: var(--zinc-900); border: 1px solid var(--zinc-800); padding: 24px; border-radius: 8px; }
+        .stars { display: flex; gap: 4px; margin-bottom: 16px; color: var(--amber-500); }
+        .review-card p.comment { color: var(--zinc-300); margin-bottom: 16px; }
+        .review-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--zinc-800); }
+        .review-name { color: var(--white); font-weight: 600; }
+        .review-date { color: var(--zinc-500); font-size: 0.875rem; }
+        .review-badge { text-align: center; margin-top: 32px; color: var(--zinc-400); }
+
+        /* === FOOTER === */
+        footer { background-color: var(--black); padding: 48px 24px 24px; border-top: 1px solid rgba(217, 119, 6, 0.2); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 32px; }
+        .footer-col h4 { font-size: 1.125rem; color: var(--amber-500); margin-bottom: 16px; }
+        .footer-col p { color: var(--zinc-400); margin-bottom: 8px; }
+        .footer-icon-text { display: flex; align-items: flex-start; gap: 8px; color: var(--zinc-400); margin-bottom: 12px; }
+        .footer-icon-text svg { color: var(--amber-500); margin-top: 2px; }
+        .footer-bottom { border-top: 1px solid var(--zinc-800); padding-top: 32px; text-align: center; }
+        .footer-bottom .btn-primary { padding: 16px 32px; font-size: 1.125rem; margin-bottom: 24px; }
+
+        /* === RESPONSIVIDADE === */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 3.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { height: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, header .btn-primary { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .services-grid, .gallery-grid, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+            .section-title, .about-text h2 { font-size: 2.25rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero .btn-primary { width: 100%; padding: 16px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const whatsappLink = "https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.";
+    </script>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="amber"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                <span>BARBER <span class="amber">PREMIUM</span></span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#servicos">Serviços</a></li>
+                <li class="nav-item"><a href="#sobre">Sobre</a></li>
+                <li class="nav-item"><a href="#galeria">Galeria</a></li>
+                <li class="nav-item"><a href="#avaliacoes">Avaliações</a></li>
+            </ul>
+
+            <button onclick="window.open(whatsappLink, '_blank')" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                WhatsApp
+            </button>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#servicos" class="nav-link">Serviços</a>
+            <a href="#sobre" class="nav-link">Sobre</a>
+            <a href="#galeria" class="nav-link">Galeria</a>
+            <a href="#avaliacoes" class="nav-link">Avaliações</a>
+            <button onclick="window.open(whatsappLink, '_blank')" class="btn-primary">
+                WhatsApp
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Estilo & Tradição <span class="amber">Desde 1998</span></h1>
+            <p>A experiência completa de barbearia premium: cortes precisos, ambiente clássico e atendimento exclusivo.</p>
+            <button onclick="window.open(whatsappLink, '_blank')" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Agendar Horário pelo WhatsApp
+            </button>
+        </div>
+        <a href="#servicos" class="scroll-down">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </a>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="title-line"></div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg></div>
+                    <h3>Corte Clássico</h3>
+                    <p>Técnicas tradicionais com precisão moderna. Corte personalizado para seu estilo.</p>
+                    <div class="service-price">R$ 60</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                    <h3>Barboterapia</h3>
+                    <p>Tratamento completo de barba com toalha quente, óleos premium e acabamento perfeito.</p>
+                    <div class="service-price">R$ 45</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 12v6"></path><path d="M13 12v6"></path><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"></path><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path></svg></div>
+                    <h3>Combo Cabelo & Barba</h3>
+                    <p>A experiência completa: corte + barba + cerveja gelada e boa música.</p>
+                    <div class="service-price">R$ 95</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(90deg);"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg></div>
+                    <h3>Acabamentos</h3>
+                    <p>Sobrancelha, pezinho e detalhes para um visual impecável.</p>
+                    <div class="service-price">R$ 25</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Tradição & Excelência</h2>
+                    <div class="title-line" style="margin: 0 0 24px 0;"></div>
+                    <p>Há mais de 25 anos oferecendo a melhor experiência em barbearia premium. Nossa equipe de mestres barbeiros combina técnicas clássicas com as tendências mais modernas.</p>
+                    <p>Mais do que um corte de cabelo, oferecemos um momento de relaxamento: cerveja gelada, boa música, ambiente acolhedor e conversas de qualidade. Aqui você é tratado como rei.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h4>25+</h4>
+                            <p>Anos de tradição</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>10K+</h4>
+                            <p>Clientes satisfeitos</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>5.0</h4>
+                            <p>Avaliação Google</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Barbeiro profissional cortando cabelo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Ambiente & Estilo</h2>
+            <div class="title-line"></div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1588349297539-6915a426001e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1590360316066-357b23e0dd15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546596468-13349ee0c504?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1761064039763-0d9aa5124510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1734807649640-2c4bfafcb580?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="Galeria">
+                    <div class="gallery-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="avaliacoes" class="reviews">
+        <div class="container">
+            <h2 class="section-title">O Que Dizem Nossos Clientes</h2>
+            <div class="title-line"></div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="comment">"Melhor barbearia da região! Atendimento impecável, ambiente top e o corte ficou perfeito. A cerveja gelada é um diferencial."</p>
+                    <div class="review-footer">
+                        <span class="review-name">Carlos Silva</span>
+                        <span class="review-date">Há 2 semanas</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="comment">"Sou cliente há 5 anos. Profissionalismo e qualidade sempre. O barbeiro entende exatamente o que você quer."</p>
+                    <div class="review-footer">
+                        <span class="review-name">Roberto Alves</span>
+                        <span class="review-date">Há 1 mês</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="comment">"Experiência completa! Desde o agendamento até o acabamento final, tudo perfeito. Ambiente masculino e acolhedor."</p>
+                    <div class="review-footer">
+                        <span class="review-name">Marcos Souza</span>
+                        <span class="review-date">Há 3 semanas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-badge">
+                <p>⭐ 5.0 no Google com mais de 300 avaliações</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 16px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="amber"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                        <span style="font-size: 1.25rem;">BARBER <span class="amber">PREMIUM</span></span>
+                    </div>
+                    <p>Tradição, estilo e excelência desde 1998.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Horário de Funcionamento</h4>
+                    <div class="footer-icon-text">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <div>
+                            <p>Segunda a Sexta: 9h - 20h</p>
+                            <p>Sábado: 9h - 18h</p>
+                            <p>Domingo: Fechado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Localização</h4>
+                    <div class="footer-icon-text">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <p>Rua das Barbearias, 123<br>Centro, São Paulo - SP</p>
+                    </div>
+                    <div class="footer-icon-text">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <p>(11) 99999-9999</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <button onclick="window.open(whatsappLink, '_blank')" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Agendar pelo WhatsApp
+                </button>
+                <p style="color: var(--zinc-500); font-size: 0.875rem;">© 2026 Barber Premium. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btnMenu = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        const links = document.querySelectorAll('.nav-link');
+
+        // Toggle do menu ao clicar no botão hambúrguer
+        btnMenu.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+
+        // Fecha o menu ao clicar em qualquer link
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
